@@ -18,6 +18,27 @@ if (menuBtn && mobileMenu) {
   })
 }
 
+// Google Analytics click tracking
+function getClickEventName(href) {
+  if (href.includes('wa.link') || href.includes('wa.me')) return 'whatsapp_click'
+  if (href.startsWith('tel:')) return 'phone_call_click'
+  if (href.startsWith('#')) return 'nav_click'
+  return 'outbound_click'
+}
+
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('a')
+  if (!link || typeof window.gtag !== 'function') return
+
+  const href = link.getAttribute('href') || ''
+
+  window.gtag('event', getClickEventName(href), {
+    cta_location: link.dataset.cta || 'unlabeled',
+    link_text: link.textContent.trim().replace(/\s+/g, ' '),
+    link_url: link.href,
+  })
+})
+
 // Scroll fade-in animations
 const scrollElements = document.querySelectorAll('.scroll-animate')
 
