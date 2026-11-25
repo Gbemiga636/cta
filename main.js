@@ -66,9 +66,9 @@ if (leadForm) {
 }
 
 // Google Ads WhatsApp conversion + GA4 click tracking
-// Replace CONVERSION_LABEL with the label from Google Ads → Goals →
-// "WhatsApp click - Landing page" → Tag setup → Use Google Tag Manager
-const ADS_WHATSAPP_SEND_TO = 'AW-10978179511/CONVERSION_LABEL'
+// Paste the label from Google Ads → Goals → "WhatsApp click - Landing page" → Tag setup
+const WHATSAPP_CONVERSION_LABEL = ''
+const ADS_PHONE_SEND_TO = 'AW-10978179511/dDNrCKiZ7YIcELfz5vIo'
 
 function isWhatsAppLink(href) {
   return /wa\.me|wa\.link|api\.whatsapp\.com/.test(href)
@@ -87,9 +87,15 @@ document.addEventListener('click', function (e) {
 
   const href = link.href || link.getAttribute('href') || ''
 
-  if (isWhatsAppLink(href)) {
+  if (isWhatsAppLink(href) && WHATSAPP_CONVERSION_LABEL) {
     window.gtag('event', 'conversion', {
-      send_to: ADS_WHATSAPP_SEND_TO,
+      send_to: 'AW-10978179511/' + WHATSAPP_CONVERSION_LABEL,
+    })
+  }
+
+  if (href.startsWith('tel:')) {
+    window.gtag('event', 'conversion', {
+      send_to: ADS_PHONE_SEND_TO,
     })
   }
 
