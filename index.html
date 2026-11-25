@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FB840RFF6"></script>
+    <!-- Google tag (gtag.js) — GA4 + Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10978179511"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
+      gtag('config', 'AW-10978179511');
       gtag('config', 'G-5FB840RFF6');
     </script>
     <meta charset="UTF-8" />
@@ -41,14 +42,14 @@
           <span></span>
         </button>
         <nav class="desktop-nav">
-          <a href="#services" class="nav-pill nav-pill-outline" data-cta="header_services">Our Services</a>
+          <a href="#form" class="nav-pill nav-pill-outline" data-cta="header_get_rates">Get Rates</a>
           <a href="https://wa.link/tx2al0" target="_blank" rel="noopener" class="nav-pill glow-pill" data-cta="header_whatsapp">
             Contact Us Now
           </a>
         </nav>
       </div>
       <nav id="mobile-menu" class="mobile-menu">
-        <a href="#services" class="nav-pill nav-pill-outline mobile-link" data-cta="mobile_menu_services">Our Services</a>
+        <a href="#form" class="nav-pill nav-pill-outline mobile-link" data-cta="mobile_menu_get_rates">Get Rates</a>
         <a href="https://wa.link/tx2al0" target="_blank" rel="noopener" class="nav-pill glow-pill mobile-link" data-cta="mobile_menu_whatsapp">
           Contact Us Now
         </a>
@@ -125,6 +126,61 @@
           <div class="service-card glow-card scroll-animate delay-4">
             <p class="service-title">Radio &amp; TV</p>
             <p class="service-desc">Broadcast across Nigeria</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" class="form-section">
+        <div class="container">
+          <div class="form-card scroll-animate scale-in">
+            <div class="form-card-header">
+              <h2 class="form-title">Request Billboard Rates &amp; Advertising Packages</h2>
+            </div>
+            <form
+              id="lead-form"
+              action="https://formspree.io/f/mbgowkay"
+              method="POST"
+              class="lead-form"
+            >
+              <label class="form-label">
+                Full Name *
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="John Doe"
+                  class="form-input"
+                  autocomplete="name"
+                />
+              </label>
+              <label class="form-label">
+                Email Address *
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="you@email.com"
+                  class="form-input"
+                  autocomplete="email"
+                />
+              </label>
+              <label class="form-label">
+                Phone Number *
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  placeholder="+234 703 004 9028"
+                  class="form-input"
+                  autocomplete="tel"
+                />
+              </label>
+              <input type="hidden" name="_subject" value="Mysogi Landing Page Lead" />
+              <button type="submit" class="btn-mysogi" data-cta="form_submit">
+                Launch My Billboard Campaign
+              </button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </section>

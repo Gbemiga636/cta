@@ -18,9 +18,64 @@ if (menuBtn && mobileMenu) {
   })
 }
 
-// Google Analytics click tracking
+// Formspree lead form
+const leadForm = document.getElementById('lead-form')
+const formStatus = document.getElementById('form-status')
+
+if (leadForm) {
+  leadForm.addEventListener('submit', async function (e) {
+    e.preventDefault()
+
+    const submitBtn = leadForm.querySelector('button[type="submit"]')
+    if (submitBtn) submitBtn.disabled = true
+    if (formStatus) {
+      formStatus.textContent = 'Sending...'
+      formStatus.className = 'form-status'
+    }
+
+    try {
+      const response = await fetch(leadForm.action, {
+        method: 'POST',
+        body: new FormData(leadForm),
+        headers: { Accept: 'application/json' },
+      })
+
+      if (!response.ok) throw new Error('Form submit failed')
+
+      leadForm.reset()
+      if (formStatus) {
+        formStatus.textContent = 'Thank you! We will contact you soon.'
+        formStatus.className = 'form-status success'
+      }
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+          cta_location: 'lead_form',
+          method: 'formspree',
+        })
+      }
+    } catch (err) {
+      if (formStatus) {
+        formStatus.textContent = 'Something went wrong. Please try again or WhatsApp us.'
+        formStatus.className = 'form-status error'
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false
+    }
+  })
+}
+
+// Google Ads WhatsApp conversion + GA4 click tracking
+// Replace CONVERSION_LABEL with the label from Google Ads → Goals →
+// "WhatsApp click - Landing page" → Tag setup → Use Google Tag Manager
+const ADS_WHATSAPP_SEND_TO = 'AW-10978179511/CONVERSION_LABEL'
+
+function isWhatsAppLink(href) {
+  return /wa\.me|wa\.link|api\.whatsapp\.com/.test(href)
+}
+
 function getClickEventName(href) {
-  if (href.includes('wa.link') || href.includes('wa.me')) return 'whatsapp_click'
+  if (isWhatsAppLink(href)) return 'whatsapp_click'
   if (href.startsWith('tel:')) return 'phone_call_click'
   if (href.startsWith('#')) return 'nav_click'
   return 'outbound_click'
@@ -30,12 +85,18 @@ document.addEventListener('click', function (e) {
   const link = e.target.closest('a')
   if (!link || typeof window.gtag !== 'function') return
 
-  const href = link.getAttribute('href') || ''
+  const href = link.href || link.getAttribute('href') || ''
+
+  if (isWhatsAppLink(href)) {
+    window.gtag('event', 'conversion', {
+      send_to: ADS_WHATSAPP_SEND_TO,
+    })
+  }
 
   window.gtag('event', getClickEventName(href), {
     cta_location: link.dataset.cta || 'unlabeled',
-    link_text: link.textContent.trim().replace(/\s+/g, ' '),
-    link_url: link.href,
+    link_text: (link.textContent || '').trim().replace(/\s+/g, ' '),
+    link_url: href,
   })
 })
 
